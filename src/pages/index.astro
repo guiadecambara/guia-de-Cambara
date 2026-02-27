@@ -1,8 +1,14 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { getCollection } from 'astro:content';
+
+// Puxa os 3 últimos posts do banco de dados
+const posts = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 3);
 ---
 
 <!doctype html>
@@ -12,36 +18,368 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	</head>
 	<body>
 		<Header />
+		
 		<main>
-			<h1>⛰️ Guia de Cambará</h1>
-			<p>
-				Seu guia definitivo para os canyons e ecoturismo em Cambará do Sul.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to
-				<a href="https://docs.astro.build/">read the docs</a>
-				or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a>
-				by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
+			<!-- SEÇÃO HERO CLEAN (Sua Logo) -->
+			<section class="hero-clean">
+				<div class="hero-content">
+					<img src="/logo-guia-de-cambara.webp" alt="Logo Guia de Cambará" class="logo-hero" />
+					<p class="subtitulo">O seu guia definitivo para explorar os maiores canyons do Brasil, encontrar as melhores pousadas e viver experiências inesquecíveis.</p>
+					<a href="#silos" class="btn-primario">Planejar Minha Viagem</a>
+				</div>
+			</section>
+
+			<!-- SEÇÃO SILOS (As Categorias que dão dinheiro) -->
+			<section id="silos" class="silos-section">
+				<div class="container">
+					<h2 class="section-title">O que você procura?</h2>
+					<div class="grid-silos">
+						<a href="/hospedagem" class="card-silo">
+							<div class="icon">🛏️</div>
+							<h3>Onde Ficar</h3>
+							<p>Pousadas românticas, cabanas e hotéis bem avaliados.</p>
+						</a>
+						<a href="/gastronomia" class="card-silo">
+							<div class="icon">🍽️</div>
+							<h3>Onde Comer</h3>
+							<p>Restaurantes, cafés coloniais e a melhor gastronomia serrana.</p>
+						</a>
+						<a href="/passeios" class="card-silo">
+							<div class="icon">🥾</div>
+							<h3>O Que Fazer</h3>
+							<p>Canyon Itaimbezinho, Fortaleza, trilhas e cachoeiras.</p>
+						</a>
+					</div>
+				</div>
+			</section>
+
+			<!-- SEÇÃO ÚLTIMOS ARTIGOS DO BLOG -->
+			<section class="blog-section">
+				<div class="container">
+					<h2 class="section-title">Últimas Dicas do Blog</h2>
+					<div class="grid-blog">
+						{
+							posts.map((post) => (
+								<a href={`/blog/${post.slug}/`} class="card-blog">
+									<div class="img-container">
+										<!-- AQUI ESTÁ A MÁGICA: Forçando a usar sua logo provisoriamente -->
+										<img src="/logo-guia-de-cambara.webp" alt="Imagem do Post" class="img-post-provisoria" />
+									</div>
+									<div class="card-blog-content">
+										<h4 class="title">{post.data.title}</h4>
+										<p class="leia-mais">Ler artigo completo &rarr;</p>
+									</div>
+								</a>
+							))
+						}
+					</div>
+					<div class="botao-centralizado">
+						<a href="/blog" class="btn-secundario">Ver todos os artigos</a>
+					</div>
+				</div>
+			</section>
+
+			<!-- SEÇÃO PATROCINADA -->
+			<section class="sponsored-section">
+				<div class="container">
+					<div class="patrocinado-badge">🌟 Destaque do Mês</div>
+					<div class="patrocinado-card">
+						<div class="patrocinado-info">
+							<h2>Cabanas Rústicas Canyons</h2>
+							<p>A experiência mais romântica de Cambará. Cabanas com lareira, banheira de hidromassagem e vista para a natureza. Avaliação 9.8 no Booking.</p>
+							<div class="botoes-patrocinio">
+								<a href="#" class="btn-booking">Ver Preços no Booking</a>
+								<a href="#" class="btn-whatsapp">Falar no WhatsApp</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- SEÇÃO AUTORIDADE (E-E-A-T) -->
+			<section class="eeat-section">
+				<div class="container eeat-flex">
+					<div class="eeat-texto">
+						<h2>Feito por quem conhece Cambará</h2>
+						<p>Nós somos especialistas locais. Todos os roteiros, pousadas e restaurantes indicados neste guia foram testados e aprovados para garantir que sua viagem seja segura e memorável.</p>
+						<a href="/about" class="link-sobre">Conheça nossa história &rarr;</a>
+					</div>
+				</div>
+			</section>
 		</main>
+
 		<Footer />
 	</body>
 </html>
+
+<style>
+	/* CSS PURO - NOVO VISUAL CLEAN E BRANCO */
+	:root {
+		--cor-principal: #125b33; 
+		--cor-secundaria: #0d4224;
+		--cor-fundo: #ffffff; 
+		--cor-texto: #334155;
+	}
+
+	body {
+		font-family: system-ui, -apple-system, sans-serif;
+		color: var(--cor-texto);
+		background-color: var(--cor-fundo);
+		margin: 0;
+		padding: 0;
+	}
+
+	.container {
+		max-width: 1200px;
+		margin: 0 auto;
+		padding: 0 20px;
+	}
+
+	.section-title {
+		text-align: center;
+		font-size: 2rem;
+		margin-bottom: 2.5rem;
+		color: #1e293b;
+	}
+
+	/* Hero Clean */
+	.hero-clean {
+		background-color: white;
+		padding: 4rem 20px 6rem 20px;
+		text-align: center;
+		border-bottom: 1px solid #e2e8f0;
+	}
+
+	.hero-content {
+		max-width: 800px;
+		margin: 0 auto;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.logo-hero {
+		max-width: 450px; 
+		width: 100%;
+		height: auto;
+		margin-bottom: 1.5rem;
+	}
+
+	.subtitulo {
+		font-size: 1.25rem;
+		line-height: 1.6;
+		color: #475569;
+		margin-bottom: 2.5rem;
+	}
+
+	.btn-primario, .btn-secundario {
+		background-color: var(--cor-principal);
+		color: white;
+		padding: 15px 35px;
+		text-decoration: none !important;
+		border-radius: 8px;
+		font-weight: bold;
+		font-size: 1.1rem;
+		transition: background 0.3s, transform 0.2s;
+		display: inline-block;
+	}
+
+	.btn-primario:hover, .btn-secundario:hover {
+		background-color: var(--cor-secundaria);
+		transform: translateY(-2px);
+	}
+
+	/* Silos (Cards) */
+	.silos-section {
+		padding: 5rem 0;
+		background-color: #f8fafc; 
+	}
+
+	.grid-silos {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		gap: 2rem;
+	}
+
+	.card-silo {
+		background: white;
+		padding: 2.5rem 2rem;
+		border-radius: 12px;
+		text-align: center;
+		text-decoration: none !important;
+		color: inherit !important;
+		box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+		transition: transform 0.3s, box-shadow 0.3s;
+		border: 1px solid #e2e8f0;
+	}
+
+	.card-silo:hover {
+		transform: translateY(-5px);
+		box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+		border-color: var(--cor-principal);
+	}
+
+	.card-silo .icon {
+		font-size: 3.5rem;
+		margin-bottom: 1.5rem;
+	}
+
+	.card-silo h3 {
+		font-size: 1.5rem;
+		margin-bottom: 0.5rem;
+		color: #0f172a;
+	}
+
+	/* Últimos Artigos (Blog) */
+	.blog-section {
+		padding: 5rem 0;
+		background-color: white;
+	}
+
+	.grid-blog {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		gap: 2rem;
+		margin-bottom: 3rem;
+	}
+
+	.card-blog {
+		display: flex;
+		flex-direction: column;
+		background: white;
+		border-radius: 12px;
+		overflow: hidden;
+		text-decoration: none !important; 
+		color: inherit !important;
+		border: 1px solid #e2e8f0;
+		transition: transform 0.3s, box-shadow 0.3s;
+	}
+
+	.card-blog:hover {
+		transform: translateY(-5px);
+		box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+	}
+
+	.img-container {
+		width: 100%;
+		height: 220px;
+		background-color: #f1f5f9;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		overflow: hidden;
+		padding: 1rem; /* Dá um respiro para a logo não ficar colada nas bordas */
+	}
+
+	.img-post-provisoria {
+		max-width: 80%;
+		max-height: 80%;
+		object-fit: contain; /* Garante que a logo não fique esticada */
+	}
+
+	.card-blog-content {
+		padding: 1.5rem;
+	}
+
+	.card-blog .title {
+		font-size: 1.25rem;
+		margin: 0 0 1rem 0;
+		color: #0f172a !important; 
+		line-height: 1.4;
+	}
+
+	.leia-mais {
+		color: var(--cor-principal) !important;
+		font-weight: bold;
+		margin: 0;
+	}
+
+	.botao-centralizado {
+		text-align: center;
+	}
+
+	/* Patrocinado */
+	.sponsored-section {
+		padding: 4rem 0;
+		background-color: #ecfdf5; 
+	}
+
+	.patrocinado-badge {
+		background-color: #fbbf24;
+		color: #92400e;
+		display: inline-block;
+		padding: 5px 15px;
+		border-radius: 20px;
+		font-weight: bold;
+		font-size: 0.9rem;
+		margin-bottom: -15px;
+		position: relative;
+		z-index: 2;
+		margin-left: 20px;
+	}
+
+	.patrocinado-card {
+		background: white;
+		border: 2px solid var(--cor-principal);
+		border-radius: 12px;
+		padding: 3rem 2rem 2rem 2rem;
+		box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+	}
+
+	.patrocinado-info h2 {
+		margin-top: 0;
+		color: #0f172a;
+	}
+
+	.botoes-patrocinio {
+		display: flex;
+		gap: 1rem;
+		margin-top: 1.5rem;
+		flex-wrap: wrap;
+	}
+
+	.btn-booking {
+		background-color: #003580; 
+		color: white;
+		padding: 10px 20px;
+		text-decoration: none !important;
+		border-radius: 6px;
+		font-weight: bold;
+	}
+
+	.btn-whatsapp {
+		background-color: #25D366; 
+		color: white;
+		padding: 10px 20px;
+		text-decoration: none !important;
+		border-radius: 6px;
+		font-weight: bold;
+	}
+
+	/* EEAT Section */
+	.eeat-section {
+		padding: 5rem 0;
+		background-color: #f8fafc;
+		border-top: 1px solid #e2e8f0;
+	}
+
+	.eeat-texto {
+		text-align: center;
+		max-width: 800px;
+		margin: 0 auto;
+	}
+
+	.link-sobre {
+		color: var(--cor-principal) !important;
+		font-weight: bold;
+		text-decoration: none !important;
+		font-size: 1.1rem;
+	}
+
+	/* Responsividade */
+	@media (max-width: 768px) {
+		.logo-hero { max-width: 280px; } 
+		.botoes-patrocinio { flex-direction: column; }
+		.btn-booking, .btn-whatsapp { text-align: center; width: 100%; box-sizing: border-box;}
+	}
+</style>
